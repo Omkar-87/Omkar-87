@@ -10,7 +10,7 @@
 
 ![Profile views](https://komarev.com/ghpvc/?username=Omkar-87&style=flat-square&color=A78BFA&labelColor=0d1117&label=PROFILE+VIEWS)
 ![Followers](https://img.shields.io/github/followers/Omkar-87?style=flat-square&color=A78BFA&labelColor=0d1117&label=FOLLOWERS)
-[![LeetCode](https://img.shields.io/badge/LeetCode-YOUR__LEETCODE__USERNAME-FFA116?style=flat-square&logo=leetcode&logoColor=white&labelColor=0d1117)](https://leetcode.com/u/YOUR_LEETCODE_USERNAME/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-YOUR__LEETCODE__USERNAME-FFA116?style=flat-square&logo=leetcode&logoColor=white&labelColor=0d1117)](https://leetcode.com/u/Omkar8796/)
 
 </div>
 
@@ -66,17 +66,6 @@ I started in circuits, signals and microcontrollers, and I'm now **deep-diving i
 
 **Currently exploring:** `Spring AI` `Gemini` `LLM applications` `RAG` `Redis` `Docker`
 
-<br/>
-
-## 🚧 Currently building
-
-<div align="center">
-  <a href="https://github.com/Omkar-87/FinalJOBHUB">
-    <img src="assets/wip.svg" width="90%" alt="Work in progress: JobHub AI" />
-  </a>
-</div>
-
-<br/>
 
 ## 🚀 Quests completed and in progress
 
@@ -134,18 +123,6 @@ A top-down shooter with player movement, firing mechanics, bullet behaviour, col
 An Arduino traffic light simulation with a pedestrian crossing. This is the Electrical Engineering side of me: real hardware, real timing, real logic.
 
 `Arduino` `Embedded Systems` `C/C++`
-
-<br/>
-
-## 🧗 LeetCode grind
-
-I practise data structures and algorithms on LeetCode to sharpen how I think about problems and to get ready for software engineering roles.
-
-<div align="center">
-  <a href="https://leetcode.com/u/YOUR_LEETCODE_USERNAME/">
-    <img src="https://leetcard.jacoblin.cool/YOUR_LEETCODE_USERNAME?theme=dark&font=Fira%20Code&ext=heatmap" alt="LeetCode stats" width="90%" />
-  </a>
-</div>
 
 <br/>
 
