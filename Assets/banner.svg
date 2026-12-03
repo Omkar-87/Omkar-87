@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="Omkar - Backend Engineer, Frontend Engineer, Game Developer" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Omkar - Backend Engineer, Frontend Engineer, Game Developer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04050b"/>
+      <stop offset="0.6" stop-color="#0b0920"/>
+      <stop offset="1" stop-color="#190e36"/>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5F3FF"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#A78BFA" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000" fill-opacity="0.25"/>
+    </pattern>
+    <filter id="blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <clipPath id="screen">
+      <rect x="30" y="30" width="440" height="260" rx="12"/>
+    </clipPath>
+
+    <!-- pixel invader (11x8 grid) -->
+    <path id="inv" d="M2 0h1v1h-1z M8 0h1v1h-1z M3 1h1v1h-1z M7 1h1v1h-1z M2 2h7v1h-7z M1 3h2v1h-2z M4 3h3v1h-3z M8 3h2v1h-2z M0 4h11v1h-11z M0 5h1v1h-1z M2 5h7v1h-7z M10 5h1v1h-1z M0 6h1v1h-1z M2 6h1v1h-1z M8 6h1v1h-1z M10 6h1v1h-1z M3 7h2v1h-2z M6 7h2v1h-2z"/>
+    <!-- pixel ship (9x6 grid) -->
+    <path id="ship" d="M4 0h1v1h-1z M3 1h3v1h-3z M2 2h5v1h-5z M1 3h7v1h-7z M0 4h9v1h-9z M0 5h1v1h-1z M4 5h1v1h-1z M8 5h1v1h-1z"/>
+
+    <g id="stars" fill="#C4B5FD">
+      <rect x="48" y="20" width="2" height="2"/><rect x="96" y="64" width="2" height="2"/>
+      <rect x="150" y="12" width="2" height="2"/><rect x="210" y="90" width="2" height="2"/>
+      <rect x="260" y="40" width="2" height="2"/><rect x="310" y="130" width="2" height="2"/>
+      <rect x="360" y="70" width="2" height="2"/><rect x="420" y="25" width="2" height="2"/>
+      <rect x="440" y="150" width="2" height="2"/><rect x="70" y="180" width="2" height="2"/>
+      <rect x="120" y="240" width="2" height="2"/><rect x="180" y="200" width="2" height="2"/>
+      <rect x="240" y="270" width="2" height="2"/><rect x="300" y="220" width="2" height="2"/>
+      <rect x="350" y="300" width="2" height="2"/><rect x="400" y="260" width="2" height="2"/>
+      <rect x="455" y="210" width="2" height="2"/><rect x="60" y="300" width="2" height="2"/>
+      <rect x="200" y="150" width="2" height="2"/><rect x="330" y="10" width="2" height="2"/>
+      <rect x="390" y="180" width="2" height="2"/><rect x="100" y="130" width="2" height="2"/>
+      <rect x="280" y="180" width="2" height="2"/><rect x="140" y="300" width="2" height="2"/>
+    </g>
+  </defs>
+
+  <style>
+    .mono { font-family: 'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; font-variant-ligatures: none; }
+    .hud { font-size: 12px; fill: #9CA3AF; letter-spacing: 1px; }
+    .layer1 { animation: drift 7s linear infinite; }
+    .layer2 { animation: drift 14s linear infinite; }
+    .enemies { animation: sway 5s ease-in-out infinite; }
+    .enemies2 { animation: sway 5s ease-in-out infinite reverse; }
+    .ship { animation: patrol 7s ease-in-out infinite alternate; }
+    .bullet { animation: shoot 1.2s linear infinite; }
+    .flash { animation: flash 3.6s steps(1) infinite; }
+    .pulse { animation: pulse 6s ease-in-out infinite; }
+    .blink { animation: blink 1s steps(1) infinite; }
+    .role { animation: reveal 9s ease infinite both; }
+
+    @keyframes drift  { from { transform: translateY(0); } to { transform: translateY(320px); } }
+    @keyframes sway   { 0%,100% { transform: translateX(-32px); } 50% { transform: translateX(32px); } }
+    @keyframes patrol { from { transform: translateX(-150px); } to { transform: translateX(150px); } }
+    @keyframes shoot  { 0% { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-175px); opacity: 0; } }
+    @keyframes flash  { 0%,70% { fill: #F472B6; } 75%,85% { fill: #FFFFFF; } 90%,100% { fill: #F472B6; } }
+    @keyframes pulse  { 0%,100% { opacity: .18; } 50% { opacity: .34; } }
+    @keyframes blink  { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes reveal { 0% { opacity: 0; transform: translateX(-14px); } 8%,88% { opacity: 1; transform: translateX(0); } 96%,100% { opacity: 0; transform: translateX(0); } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- background -->
+  <rect width="1000" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1000" height="320" rx="18" fill="url(#grid)"/>
+  <circle class="pulse" cx="250" cy="160" r="120" fill="#7C3AED" filter="url(#blur)"/>
+  <circle class="pulse" cx="880" cy="60" r="100" fill="#EC4899" opacity="0.15" filter="url(#blur)"/>
+
+  <!-- game screen -->
+  <rect x="30" y="30" width="440" height="260" rx="12" fill="#04040a"/>
+  <g clip-path="url(#screen)">
+    <g class="layer2" opacity="0.45">
+      <use href="#stars" xlink:href="#stars" x="37"/>
+      <use href="#stars" xlink:href="#stars" x="37" y="-320"/>
+    </g>
+    <g class="layer1">
+      <use href="#stars" xlink:href="#stars"/>
+      <use href="#stars" xlink:href="#stars" y="-320"/>
+    </g>
+
+    <!-- enemy rows -->
+    <g class="enemies" fill="#A78BFA">
+      <use href="#inv" xlink:href="#inv" transform="translate(90 72) scale(3)"/>
+      <use href="#inv" xlink:href="#inv" transform="translate(150 72) scale(3)"/>
+      <use href="#inv" xlink:href="#inv" transform="translate(210 72) scale(3)"/>
+      <use href="#inv" xlink:href="#inv" transform="translate(270 72) scale(3)"/>
+      <use href="#inv" xlink:href="#inv" transform="translate(330 72) scale(3)"/>
+    </g>
+    <g class="enemies2" fill="#F472B6">
+      <use href="#inv" xlink:href="#inv" transform="translate(120 114) scale(3)"/>
+      <use class="flash" href="#inv" xlink:href="#inv" transform="translate(180 114) scale(3)"/>
+      <use href="#inv" xlink:href="#inv" transform="translate(240 114) scale(3)"/>
+      <use href="#inv" xlink:href="#inv" transform="translate(300 114) scale(3)"/>
+    </g>
+
+    <!-- player -->
+    <g transform="translate(236 256)">
+      <g class="ship">
+        <rect class="bullet" x="12" y="-8" width="3" height="10" fill="#FDE68A"/>
+        <rect class="bullet" x="12" y="-8" width="3" height="10" fill="#FDE68A" style="animation-delay:.6s"/>
+        <use href="#ship" xlink:href="#ship" transform="scale(3)" fill="#34D399"/>
+      </g>
+    </g>
+
+    <!-- HUD -->
+    <text class="mono hud" x="46" y="52">SCORE 004200</text>
+    <text class="mono hud" x="454" y="52" text-anchor="end">LEVEL 01</text>
+    <rect width="440" height="260" x="30" y="30" fill="url(#scan)"/>
+  </g>
+  <rect x="30" y="30" width="440" height="260" rx="12" fill="none" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- right side: identity -->
+  <text class="mono" x="520" y="74" font-size="14" fill="#A78BFA" letter-spacing="2">&lt;hello world /&gt;</text>
+  <text class="mono" x="520" y="124" font-size="40" font-weight="700" fill="url(#nameGrad)">Omkar</text>
+  <rect class="blink" x="672" y="96" width="14" height="30" fill="#A78BFA"/>
+  <text class="mono" x="520" y="152" font-size="14" fill="#9CA3AF">Electrical Engineering @ NIT Rourkela</text>
+  <rect x="520" y="168" width="140" height="2" rx="1" fill="#A78BFA" opacity="0.7"/>
+
+  <!-- roles -->
+  <g class="mono" font-size="18" fill="#E5E7EB">
+    <g class="role" style="animation-delay:0.3s"><text x="520" y="206"><tspan fill="#A78BFA">&gt; </tspan>Backend Engineer</text></g>
+    <g class="role" style="animation-delay:0.7s"><text x="520" y="236"><tspan fill="#A78BFA">&gt; </tspan>Frontend Engineer</text></g>
+    <g class="role" style="animation-delay:1.1s"><text x="520" y="266"><tspan fill="#A78BFA">&gt; </tspan>Game Developer</text></g>
+    <g class="role" style="animation-delay:1.5s"><text x="760" y="206"><tspan fill="#F472B6">&gt; </tspan>AI / LLM Explorer</text></g>
+    <g class="role" style="animation-delay:1.9s"><text x="760" y="236"><tspan fill="#F472B6">&gt; </tspan>Embedded Tinkerer</text></g>
+    <g class="role" style="animation-delay:2.3s"><text x="760" y="266"><tspan fill="#F472B6">&gt; </tspan>DSA Grinder</text></g>
+  </g>
+  <text class="mono" x="520" y="296" font-size="12" fill="#6B7280" letter-spacing="1">Java  /  Spring Boot  /  React  /  Unity  /  C#</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0YjQ4YmU0MC1iNDE0LTQ5YjAtOGJlYi1kZTIzZTBjNDczODgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMim4cmO2sXCURAeoRFEZUUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5MTgyNDU1OC1iN2MxLTRjMDQtYmM4My1iYjcwZGRkODlmN2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoFhsPclMlszH8uODZvI0NNwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglcYY42oWy5OE63/B4OTnebfeHwpkPleloHolJynHeIqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDzDyc54D2JB1Rs3eQB/xRUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPgSM8SRjeoopCGEXD22YUD5tVQjDm3CuQOecscYb15zZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSHsZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRiNDhiZTQwLWI0MTQtNDliMC04YmViLWRlMjNlMGM0NzM4OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBjYjcyNmRkLTc5MWMtNDE2YS1hNTM5LTUwNDFhNjE4ZDIzYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCVxhjjahbLk4Trf8Hg5Od5t94fCmQ+V6WgeiUnKcd4iqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg8nDGMRBoWxvUBzuu1fRGNXMu2Yytfcu77woBfDeEXcyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggZ2/YmXbsAvSNsb8FU59+tedhj+RqlB9nsQTs5mqCGrd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFnjj8HulgIJ04uXcRt2S+K8EExtiAR3a7Kftnh4XTh/tSGFpmHzvDML/tajRxyrcLAKf/mcEpLTT/Y/i2cfCH8=</c2pa:manifest></metadata></svg>
